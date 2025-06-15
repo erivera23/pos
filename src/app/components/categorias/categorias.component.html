@@ -1,1 +1,43 @@
-<p>categorias works!</p>
+<div class="container mt-4">
+  <h3>Categorías de Producto</h3>
+
+  <form (ngSubmit)="saveCategoria()" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Nombre"
+        [(ngModel)]="categoriaActual.nombre"
+        name="nombre"
+        required
+      />
+    </div>
+    
+    <div class="col-md-2 d-flex gap-2">
+      <button class="btn btn-primary w-100" type="submit">
+        {{ edit ? 'Actualizar' : 'Agregar' }}
+      </button>
+      <button class="btn btn-secondary" type="button" (click)="resetForm()">Limpiar</button>
+    </div>
+  </form>
+
+  <table class="table table-bordered table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cat of categorias">
+        <td>{{ cat.id }}</td>
+        <td>{{ cat.nombre }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="update(cat)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteCategory(cat.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

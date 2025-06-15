@@ -36,6 +36,48 @@ app.post('/login', (req, res) => {
   });
 });
 
+//GET CATEGORIAS
+app.get('/categorias', (req, res) => {
+  db.all('SELECT * FROM categoria_producto', [], (err, rows) => {
+    if (err) return res.status(500).send(err.message);
+    res.json(rows);
+  });
+});
+
+//CREATE CATEGORIA
+app.post('/categorias', (req, res) => {
+  const { nombre } = req.body;
+  db.run(
+    'INSERT INTO categoria_producto (nombre) VALUES (?)',
+    [nombre],
+    function (err) {
+      if (err) return res.status(500).send(err.message);
+      res.json({ id: this.lastID });
+    }
+  );
+});
+
+//UPDATE CATEGORIA
+app.put('/categorias/:id', (req, res) => {
+  const { nombre } = req.body;
+  db.run(
+    'UPDATE categoria_producto SET nombre = ? WHERE id = ?',
+    [nombre, req.params.id],
+    function (err) {
+      if (err) return res.status(500).send(err.message);
+      res.status(200).json({ message: 'Actualizado correctamente' });
+    }
+  );
+});
+
+//DELETE CATEGORIA
+app.delete('/categorias/:id', (req, res) => {
+  db.run('DELETE FROM categoria_producto WHERE id = ?', [req.params.id], function (err) {
+    if (err) return res.status(500).send(err.message);
+    res.sendStatus(200);
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Servidor Express corriendo en puerto ${PORT}`);
 });
