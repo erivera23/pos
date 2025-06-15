@@ -2,13 +2,19 @@ import { Routes } from '@angular/router';
 import { LoginComponent } from './auth/login/login.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { AuthGuard } from './guards/auth.guard';
+import { LayoutComponent } from './components/layout/layout.component';
+import { ProductosComponent } from './components/productos/productos.component';
 
 export const routes: Routes = [
     {path: '', redirectTo: 'login', pathMatch:'full'},
-    {path: 'login', loadComponent: () => import('./auth/login/login.component').then(m => m.LoginComponent)},
+    {path: 'login', component: LoginComponent},
     {
         path: 'dashboard',
-        loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent),
+        component: LayoutComponent,
+        children: [
+            {path: 'productos', component: ProductosComponent}
+        ],
         canActivate: [AuthGuard]
     },
+    { path: '**', redirectTo: 'login' }
 ];

@@ -4,7 +4,13 @@ import { CanActivateFn, Router } from '@angular/router';
 
 export const AuthGuard: CanActivateFn = () => {
   const router = inject(Router);
-  const isLoggedIn = !!localStorage.getItem('username'); // simulamos sesión
+  var isLoggedIn;
+
+  if (typeof window !== 'undefined' && window.localStorage){
+    isLoggedIn = localStorage.getItem('username'); // simulamos sesión
+  }
+  
+  
 
   if (!isLoggedIn) {
     router.navigate(['/login']);
