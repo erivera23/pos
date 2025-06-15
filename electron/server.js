@@ -2,8 +2,10 @@ const express = require('express');
 const cors = require('cors');
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
+const PORT = 3000;
 
 const app = express();
+
 app.use(cors());
 app.use(express.json());
 
@@ -18,7 +20,22 @@ app.get('/api/productos', (req, res) => {
   });
 });
 
-const PORT = 3000;
+//POST Login
+app.post('/login', (req, res) => {
+  const { username, password } = req.body;
+  const query = 'SELECT * FROM usuario WHERE username = "' + username + '" AND password = "'+ password +'";';
+  db.get(query, (err, row) => {
+    if (err) {
+      res.status(500).json({ success: false, error: 'Error del servidor' });
+    } else if (row) {
+      
+      res.json({ success: true, username: row });
+    } else {
+      res.json({ success: false });
+    }
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Servidor Express corriendo en puerto ${PORT}`);
 });

@@ -11,7 +11,7 @@ function createWindow() {
     }
   });
 
-  win.loadFile(path.join(__dirname, '../dist/pos/index.html'));
+  win.loadFile(path.join(__dirname, '../dist/pos/browser/index.html'));
 }
 
 app.whenReady().then(createWindow);
