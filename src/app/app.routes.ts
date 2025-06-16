@@ -5,6 +5,7 @@ import { AuthGuard } from './guards/auth.guard';
 import { LayoutComponent } from './components/layout/layout.component';
 import { ProductosComponent } from './components/productos/productos.component';
 import { CategoriasComponent } from './components/categorias/categorias.component';
+import { ImpuestoComponent } from './components/impuesto/impuesto.component';
 
 export const routes: Routes = [
     {path: '', redirectTo: 'login', pathMatch:'full'},
@@ -14,7 +15,8 @@ export const routes: Routes = [
         component: LayoutComponent,
         children: [
             {path: 'productos', component: ProductosComponent},
-            {path: 'categorias', component: CategoriasComponent}
+            {path: 'categorias', component: CategoriasComponent},
+            {path: 'impuestos', component: ImpuestoComponent}
         ],
         canActivate: [AuthGuard]
     },

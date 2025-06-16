@@ -1,1 +1,40 @@
-<p>impuesto works!</p>
+<div class="container mt-4">
+  <h3>Impuestos</h3>
+
+  <form (ngSubmit)="saveImpuesto()" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <input type="text" class="form-control" [(ngModel)]="impuestoActual.nombre" name="nombre" placeholder="Nombre" required>
+    </div>
+
+    <div class="col-md-4">
+        <input type="number" class="form-control" [(ngModel)]="impuestoActual.porcentaje" name="porcentaje" placeholder="%" required step="0.01">
+    </div>
+
+    <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-primary w-100">{{ edit ? 'Actualizar' : 'Crear' }}</button>
+        <button type="button" class="btn btn-secondary" (click)="resetForm()">Cancelar</button>
+    </div>
+    
+  </form>
+
+  <table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Nombre</th>
+            <th>%</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let i of impuestos">
+            <td>{{ i.nombre }}</td>
+            <td>{{ i.porcentaje }}%</td>
+            <td>
+                <button class="btn btn-sm btn-warning me-2" (click)="updateImpuesto(i)">Editar</button>
+                <button class="btn btn-sm btn-danger" (click)="deleteImpuesto(i.id!)">Eliminar</button>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+</div>

@@ -78,6 +78,9 @@ app.delete('/categorias/:id', (req, res) => {
   });
 });
 
+const impuestosRoutes = require('./routes/impuestos');
+app.use('/impuestos', impuestosRoutes);
+
 app.listen(PORT, () => {
   console.log(`Servidor Express corriendo en puerto ${PORT}`);
 });
