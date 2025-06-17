@@ -1,1 +1,64 @@
-<p>productos works!</p>
+<div class="container mt-4">
+  <h3>Productos</h3>
+
+  <form (ngSubmit)="saveProducto()" class="row g-3 mb-4">
+    <div class="row mt-4">
+      <div class="col-md-4">
+      <input type="text" class="form-control" [(ngModel)]="productoActual.nombre" name="nombre" placeholder="Nombre del producto" required>
+    </div>
+
+    <div class="col-md-2">
+      <input type="number" class="form-control" [(ngModel)]="productoActual.precio" name="precio" placeholder="Precio" required step="0.01">
+    </div>
+    </div>
+    
+
+    <div class="row mt-4">
+      <div class="col-md-4">
+      <select class="form-select" [(ngModel)]="productoActual.categoria_id" name="categoria_id" required>
+        <option [ngValue]="null" disabled selected>Seleccionar categoría</option>
+        <option *ngFor="let c of categorias" [value]="c.id">{{ c.nombre }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <select class="form-select" [(ngModel)]="productoActual.impuesto_id" name="impuesto_id">
+        <option [ngValue]="null">Exento</option>
+        <option *ngFor="let i of impuestos" [value]="i.id">{{ i.nombre }} ({{ i.porcentaje }}%)</option>
+      </select>
+    </div>
+    <div class="col-md-1 d-flex gap-1">
+      <button type="submit" class="btn btn-primary">{{ edit ? 'Actualizar' : 'Crear' }}</button>
+      <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+    </div>
+    </div>
+
+    
+
+    
+  </form>
+
+  <table class="table table-bordered table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Categoría</th>
+        <th>Impuesto</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of productos">
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.precio | currency:'HNL' }}</td>
+        <td>{{ getNombreCategoria(p.categoria_id) }}</td>
+        <td>{{ getNombreImpuesto(p.impuesto_id) }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="updateProducto(p)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteProducto(p.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

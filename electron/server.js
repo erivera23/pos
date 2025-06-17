@@ -12,14 +12,6 @@ app.use(express.json());
 const dbPath = path.join(__dirname, '../database/pos.sqlite');
 const db = new sqlite3.Database(dbPath);
 
-// Ejemplo: obtener productos
-app.get('/api/productos', (req, res) => {
-  db.all('SELECT * FROM producto', [], (err, rows) => {
-    if (err) return res.status(500).json({ error: err.message });
-    res.json(rows);
-  });
-});
-
 //POST Login
 app.post('/login', (req, res) => {
   const { username, password } = req.body;
@@ -80,6 +72,8 @@ app.delete('/categorias/:id', (req, res) => {
 
 const impuestosRoutes = require('./routes/impuestos');
 app.use('/impuestos', impuestosRoutes);
+
+app.use('/productos', require('./routes/productos'));
 
 app.listen(PORT, () => {
   console.log(`Servidor Express corriendo en puerto ${PORT}`);
