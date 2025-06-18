@@ -74,6 +74,7 @@ const impuestosRoutes = require('./routes/impuestos');
 app.use('/impuestos', impuestosRoutes);
 
 app.use('/productos', require('./routes/productos'));
+app.use('/clientes', require('./routes/clientes'));
 
 app.listen(PORT, () => {
   console.log(`Servidor Express corriendo en puerto ${PORT}`);

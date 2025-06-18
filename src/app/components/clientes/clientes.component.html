@@ -1,1 +1,56 @@
-<p>clientes works!</p>
+<div class="container mt-4">
+  <h3>Clientes</h3>
+
+  <form (ngSubmit)="saveCliente()" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <input type="text" class="form-control" [(ngModel)]="clienteActual.nombre" name="nombre" placeholder="Nombre" required>
+    </div>
+
+    <div class="col-md-4">
+      <input type="text" class="form-control" [(ngModel)]="clienteActual.id_fiscal" name="rtn" placeholder="RTN">
+    </div>
+
+    <div class="col-md-4">
+      <input type="text" class="form-control" [(ngModel)]="clienteActual.direccion" name="direccion" placeholder="Dirección">
+    </div>
+
+    <div class="col-md-4">
+      <input type="text" class="form-control" [(ngModel)]="clienteActual.telefono" name="telefono" placeholder="Teléfono">
+    </div>
+
+    <div class="col-md-4">
+      <input type="email" class="form-control" [(ngModel)]="clienteActual.correo" name="correo" placeholder="Correo">
+    </div>
+
+    <div class="col-md-2 d-flex gap-2">
+      <button type="submit" class="btn btn-primary w-100">{{ edit ? 'Actualizar' : 'Crear' }}</button>
+      <button type="button" class="btn btn-secondary" (click)="resetForm()">Cancelar</button>
+    </div>
+  </form>
+
+  <table class="table table-bordered table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>Nombre</th>
+        <th>RTN</th>
+        <th>Dirección</th>
+        <th>Teléfono</th>
+        <th>Correo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of clientes">
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.id_fiscal }}</td>
+        <td>{{ c.direccion }}</td>
+        <td>{{ c.telefono }}</td>
+        <td>{{ c.correo }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="updateCliente(c)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteCliente(c.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
