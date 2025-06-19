@@ -10,6 +10,7 @@ import { ClientesComponent } from './components/clientes/clientes.component';
 import { MetodoPagoComponent } from './components/metodo-pago/metodo-pago.component';
 import { EmpresaComponent } from './components/empresa/empresa.component';
 import { VentasComponent } from './components/ventas/ventas.component';
+import { DataFiscalComponent } from './components/data-fiscal/data-fiscal.component';
 
 export const routes: Routes = [
     {path: '', redirectTo: 'login', pathMatch:'full'},
@@ -24,7 +25,8 @@ export const routes: Routes = [
             {path: 'clientes', component: ClientesComponent},
             {path: 'metodopago', component: MetodoPagoComponent},
             {path: 'empresa', component: EmpresaComponent},
-            {path: 'ventas', component: VentasComponent}
+            {path: 'ventas', component: VentasComponent},
+            {path: 'data', component: DataFiscalComponent}
         ],
         canActivate: [AuthGuard]
     },

@@ -1,1 +1,70 @@
-<p>data-fiscal works!</p>
+<div class="container mt-4">
+  <h3>Información Fiscal</h3>
+
+  <form (ngSubmit)="saveInfo()" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <input type="text" class="form-control" [(ngModel)]="infoFiscal.rtn" name="rtn" placeholder="RTN" required />
+    </div>
+
+    <div class="col-md-4">
+      <input type="text" class="form-control" [(ngModel)]="infoFiscal.nombre_legal" name="nombre_legal" placeholder="Nombre Legal" required />
+    </div>
+
+    <div class="col-md-4">
+      <input type="text" class="form-control" [(ngModel)]="infoFiscal.nombre_comercial" name="nombre_comercial" placeholder="Nombre Comercial" />
+    </div>
+
+    <div class="col-md-4">
+      <input type="text" class="form-control" [(ngModel)]="infoFiscal.direccion_fiscal" name="direccion_fiscal" placeholder="Dirección Fiscal" />
+    </div>
+
+    <div class="col-md-4">
+      <input type="text" class="form-control" [(ngModel)]="infoFiscal.telefono" name="telefono" placeholder="Teléfono" />
+    </div>
+
+    <div class="col-md-4">
+      <input type="email" class="form-control" [(ngModel)]="infoFiscal.correo" name="correo" placeholder="Correo" />
+    </div>
+
+    <div class="col-md-4">
+      <input type="text" class="form-control" [(ngModel)]="infoFiscal.regimen" name="regimen" placeholder="Régimen" />
+    </div>
+
+    <div class="col-md-4 form-check mt-2">
+      <input type="checkbox" class="form-check-input" [(ngModel)]="infoFiscal.obligado_factura_electronica" name="facturaElectronica" />
+      <label class="form-check-label">Obligado a factura electrónica</label>
+    </div>
+
+    <div class="col-md-4">
+      <input type="text" class="form-control" [(ngModel)]="infoFiscal.cai" name="cai" placeholder="CAI" />
+    </div>
+
+    <div class="col-md-2">
+      <input type="text" class="form-control" [(ngModel)]="infoFiscal.prefijo" name="prefijo" placeholder="Prefijo" />
+    </div>
+
+    <div class="col-md-2">
+      <input type="number" class="form-control" [(ngModel)]="infoFiscal.rango_inicial" name="rango_inicial" placeholder="N° inicial" />
+    </div>
+
+    <div class="col-md-2">
+      <input type="number" class="form-control" [(ngModel)]="infoFiscal.rango_final" name="rango_final" placeholder="N° final" />
+    </div>
+
+    <div class="col-md-2">
+      <input type="number" class="form-control" [(ngModel)]="infoFiscal.ultimo_numero_utilizado" name="ultimo_numero_utilizado" placeholder="Último usado" />
+    </div>
+
+    <div class="col-md-3">
+      <input type="date" class="form-control" [(ngModel)]="infoFiscal.fecha_autorizacion" name="fecha_autorizacion" placeholder="Fecha autorización" />
+    </div>
+
+    <div class="col-md-3">
+      <input type="date" class="form-control" [(ngModel)]="infoFiscal.fecha_vencimiento" name="fecha_vencimiento" placeholder="Fecha vencimiento" />
+    </div>
+
+    <div class="col-md-12 d-flex justify-content-end mt-3">
+      <button type="submit" class="btn btn-primary w-25">{{ edit ? 'Actualizar' : 'Guardar' }}</button>
+    </div>
+  </form>
+</div>
