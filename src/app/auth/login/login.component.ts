@@ -29,12 +29,12 @@ export class LoginComponent {
     this.auth.login(username, password).subscribe(
       (res) => {
         if (res.success) {
+          localStorage.setItem('username', JSON.stringify(res.usuario));
           
-          console.log('¡Login correcto!');
-          localStorage.setItem('username', JSON.stringify(res.username));
           this.router.navigate(['/dashboard']);
         } else {
           alert('Credenciales incorrectas');
+          console.log(username, password)
         }
       },
       (err) => {

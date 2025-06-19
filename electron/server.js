@@ -20,8 +20,13 @@ app.post('/login', (req, res) => {
     if (err) {
       res.status(500).json({ success: false, error: 'Error del servidor' });
     } else if (row) {
-      
-      res.json({ success: true, username: row });
+      const rolLimpio = row.rol.replace(/"/g, '').trim();
+      res.json({ success: true,  usuario: {
+                                            id: row.id,
+                                            username: row.username,
+                                            rol: rolLimpio,
+                                            nombre: row.nombre
+                                          }});
     } else {
       res.json({ success: false });
     }
