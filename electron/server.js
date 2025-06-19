@@ -76,6 +76,8 @@ app.use('/impuestos', impuestosRoutes);
 app.use('/productos', require('./routes/productos'));
 app.use('/clientes', require('./routes/clientes'));
 app.use('/metodopago', require('./routes/metodopago'));
+app.use('/empresa', require('./routes/empresa'));
+app.use('/uploads', express.static('uploads'));
 
 app.listen(PORT, () => {
   console.log(`Servidor Express corriendo en puerto ${PORT}`);

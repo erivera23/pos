@@ -1,1 +1,56 @@
-<p>empresa works!</p>
+<div class="container mt-4">
+  <h3>Datos de la Empresa</h3>
+
+  <form (ngSubmit)="save()" class="row g-3 mb-4">
+    <div class="col-md-6">
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="empresa.nombre"
+        name="nombre"
+        placeholder="Nombre de la empresa"
+        required
+      />
+    </div>
+
+    <div class="col-md-6">
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="empresa.telefono"
+        name="telefono"
+        placeholder="Teléfono"
+        required
+      />
+    </div>
+
+    <div class="col-md-12">
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="empresa.direccion"
+        name="direccion"
+        placeholder="Dirección"
+        required
+      />
+    </div>
+
+   <div class="col-md-12">
+        <input
+            type="file"
+            class="form-control"
+            (change)="onFileChange($event)"
+        />
+    </div>
+
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">
+        Guardar
+      </button>
+    </div>
+  </form>
+
+  <div class="col-md-4" *ngIf="empresa.logo">
+  <img [src]="logoUrl()" alt="Logo de la empresa" class="img-thumbnail" style="max-height: 120px;" />
+</div>
+</div>
