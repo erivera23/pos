@@ -1,1 +1,41 @@
-<p>metodo-pago works!</p>
+<div class="container mt-4">
+  <h3>Métodos de Pago</h3>
+
+  <form (ngSubmit)="saveMetodo()" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="metodoActual.nombre"
+        name="nombre"
+        placeholder="Nombre del método"
+        required
+      />
+    </div>
+
+    <div class="col-md-2 d-flex gap-2">
+      <button type="submit" class="btn btn-primary w-100">
+        {{ edit ? 'Actualizar' : 'Crear' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="resetForm()">Cancelar</button>
+    </div>
+  </form>
+
+  <table class="table table-bordered table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>Nombre</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of metodos">
+        <td>{{ m.nombre }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="editMetodo(m)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteMetodo(m.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
