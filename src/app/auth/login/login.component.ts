@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormsModule } from '@angular/forms';
 import { AuthService } from '../auth.service';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
@@ -21,13 +21,16 @@ export class LoginComponent {
     });
   }
 
-  onLogin() {
+  onLogin(event: Event) {
+    event.preventDefault();
+
     const { username, password } = this.loginForm.value;
     
     this.auth.login(username, password).subscribe(
       (res) => {
         if (res.success) {
-          alert("Bienvenido, ahora vamos al dashboard.");
+          
+          console.log('¡Login correcto!');
           localStorage.setItem('username', JSON.stringify(res.username));
           this.router.navigate(['/dashboard']);
         } else {
@@ -36,7 +39,7 @@ export class LoginComponent {
       },
       (err) => {
         console.error(err);
-        alert('Error en el login');
+        
       }
     );
   }
