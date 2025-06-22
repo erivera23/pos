@@ -1,9 +1,10 @@
 <app-menu></app-menu>
+
 <div class="d-flex" style="height: 100vh;">
     
   <!-- Sidebar -->
-  <div class="bg-dark text-white p-3" style="width: 250px;">
-    <h4 class="text-center">Mi Sopa</h4>
+  <div class="bg-dark text-white p-3 " [ngClass]="{'d-none': !sidebarVisible, 'd-block': sidebarVisible, 'bg-light': true, 'p-3': true, 'border-end': true}" style="width: 250px;">
+    <h4 class="text-center">Nombre de negocio</h4>
     <ul class="nav flex-column mt-4">
       <li class="nav-item" *ngIf="rol === 'admin'">
         <a class="nav-link text-white" routerLink="/dashboard/empresa">Empresa</a>
@@ -40,6 +41,9 @@
 
   <!-- Contenido -->
   <div class="flex-fill p-4 overflow-auto">
+    <button class="btn btn-sm btn-outline-dark mb-3" (click)="toggleSidebar()">
+      {{ sidebarVisible ? '✖️' : '☰' }}
+    </button>
     <router-outlet></router-outlet>
   </div>
 </div>

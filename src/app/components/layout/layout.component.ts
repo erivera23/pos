@@ -13,12 +13,17 @@ import { AuthService } from '../../auth/auth.service';
 })
 export class LayoutComponent implements OnInit {
   rol: string = '';
+  sidebarVisible: boolean = true;
 
   constructor(private router: Router, private auth: AuthService){}
 
   ngOnInit() {
     this.rol = this.auth.getrol();
     console.log(this.rol);
+  }
+
+  toggleSidebar() {
+    this.sidebarVisible = !this.sidebarVisible;
   }
 
 
