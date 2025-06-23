@@ -1,1 +1,114 @@
-<p>ventas works!</p>
+<div class="container-fluid mt-3">
+  <div class="row">
+    <!-- Columna izquierda: Productos -->
+    <div class="col-md-8">
+      <h4>Productos</h4>
+
+      <!-- Filtros por categoría -->
+      <div class="mb-3">
+        <button 
+          *ngFor="let cat of categorias" 
+          class="btn btn-outline-primary btn-sm me-2 mb-2"
+          [class.active]="categoriaSeleccionada === cat.id"
+          (click)="filtrarPorCategoria(cat.id ?? null)">
+          {{ cat.nombre }}
+        </button>
+        <button 
+          class="btn btn-outline-secondary btn-sm mb-2"
+          [class.active]="categoriaSeleccionada === null"
+          (click)="filtrarPorCategoria(null)">
+          Todos
+        </button>
+      </div>
+
+      <div class="mb-3">
+  <input
+    type="text"
+    class="form-control"
+    placeholder="Buscar producto..."
+    [(ngModel)]="filtroProducto"
+  />
+</div>
+
+      <!-- Lista de productos -->
+      <div class="row">
+        <div 
+          class="col-md-4 mb-3" 
+          *ngFor="let p of productosFilter"
+        >
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">{{ p.nombre }}</h5>
+              <p class="card-text">L. {{ p.precio | number:'1.2-2' }}</p>
+              <button 
+                class="btn btn-sm btn-success w-100"
+                (click)="agregarAlCarrito(p)">
+                Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna derecha: Carrito -->
+     
+    <div class="col-md-4">
+        <div class="mb-3">
+            <label for="descuento" class="form-label">Descuento</label>
+            <select
+                class="form-select"
+                id="descuento"
+                [(ngModel)]="descuentoSeleccionado"
+                (change)="recalcularTotales()"
+            >
+                <option [ngValue]="null">Sin descuento</option>
+                <option *ngFor="let d of descuentos" [ngValue]="d">
+                {{ d.nombre }} - {{ d.porcentaje }}%
+                </option>
+            </select>
+        </div>
+      <h4>Carrito</h4>
+
+      <div *ngIf="carrito.length === 0">
+        <p class="text-muted">No hay productos aún</p>
+      </div>
+
+      <ul class="list-group mb-3" *ngIf="carrito.length > 0">
+        <li 
+          class="list-group-item d-flex justify-content-between align-items-center"
+          *ngFor="let item of carrito"
+        >
+          <div>
+            <strong>{{ item.nombre }}</strong><br>
+            <small>Cant: {{ item.cantidad }} | Subtotal: L. {{ item.total | number:'1.2-2' }}</small>
+          </div>
+          <div class="btn-group btn-group-sm" role="group">
+            <button class="btn btn-sm btn-secondary me-1" title="Quitar 1 unidad" (click)="disminuirDelCarrito(item)">
+            <i class="">-</i>
+          </button>
+          <button 
+            class="btn btn-sm btn-danger"
+            (click)="quitarDelCarrito(item)"
+          >
+            ×
+          </button>
+          </div>
+          
+        </li>
+      </ul>
+
+      <!-- Totales -->
+      <div *ngIf="carrito.length > 0">
+        <p><strong>Subtotal:</strong> L. {{ subtotal | number:'1.2-2' }}</p>
+        <p><strong>Impuesto:</strong> L. {{ impuestoTotal | number:'1.2-2' }}</p>
+        <p><strong>Descuento:</strong> L. {{ totalDescuento | number:'1.2-2' }}</p>
+        <p><strong>Total:</strong> L. {{ total | number:'1.2-2' }}</p>
+
+        <button class="btn btn-primary w-100" (click)="facturar()">
+          Facturar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

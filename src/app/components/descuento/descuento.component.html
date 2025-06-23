@@ -1,1 +1,55 @@
-<p>descuento works!</p>
+<div class="container mt-4">
+  <h3>Descuentos</h3>
+
+  <form (ngSubmit)="saveDescuento()" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Nombre"
+        [(ngModel)]="descuentoActual.nombre"
+        name="nombre"
+        required
+      />
+    </div>
+    <div class="col-md-4">
+      <input
+        type="number"
+        class="form-control"
+        placeholder="Porcentaje"
+        [(ngModel)]="descuentoActual.porcentaje"
+        name="porcentaje"
+        required
+      />
+    </div>
+    
+    <div class="col-md-2 d-flex gap-2">
+      <button class="btn btn-primary w-100" type="submit">
+        {{ edit ? 'Actualizar' : 'Agregar' }}
+      </button>
+      <button class="btn btn-secondary" type="button" (click)="resetForm()">Limpiar</button>
+    </div>
+  </form>
+
+  <table class="table table-bordered table-hover">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Porcentaje</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let desc of descuentos">
+        <td>{{ desc.id }}</td>
+        <td>{{ desc.nombre }}</td>
+        <th>{{desc.porcentaje}}</th>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="update(desc)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteDescuento(desc.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

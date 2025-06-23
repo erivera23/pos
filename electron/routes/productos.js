@@ -5,7 +5,7 @@ const db = require('../db');
 // Obtener todos los productos
 router.get('/', (req, res) => {
   db.all(`
-    SELECT producto.*, categoria_producto.nombre as categoria_nombre, impuesto.nombre as impuesto_nombre
+    SELECT producto.*, categoria_producto.nombre as categoria_nombre, impuesto.nombre as impuesto_nombre, impuesto.porcentaje as impuesto_porcentaje
     FROM producto
     LEFT JOIN categoria_producto ON producto.categoria_id = categoria_producto.id
     LEFT JOIN impuesto ON producto.impuesto_id = impuesto.id
